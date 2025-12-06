@@ -8,10 +8,6 @@
 #include <ctype.h>
 #include <time.h>
 
-#define MAZE_WIDTH  32
-#define MAZE_HEIGHT 32
-#define MAZE_SEED   96
-
 int main(int argc, char** argv)
 {
     (void) argc;
@@ -44,10 +40,10 @@ int main(int argc, char** argv)
         if (strcmp(cmd, "help") == 0)
         {
             printf("Commands:\n");
-            printf("  maze WxH [seed]  - create a new maze with width W and height H (e.g. 64x64). Optional seed integer.\n");
-            printf("  solve            - solve the current maze and print with solution highlighted.\n");
-            printf("  print            - print the current maze (without solving).\n");
-            printf("  quit | exit      - exit the program.\n");
+            printf("  maze WxH [seed]  - Create a new maze with width W and height H (e.g. 64x64). Optional seed integer.\n");
+            printf("  solve            - Solve the current maze and print with solution highlighted.\n");
+            printf("  print            - Print the current maze (without solving).\n");
+            printf("  quit | exit      - Exit the program.\n");
             continue;
         }
 
@@ -71,14 +67,14 @@ int main(int argc, char** argv)
 
             int seed = (seed_tok ? atoi(seed_tok) : (int)time(NULL));
 
-            // free previous maze if present
+            // Free previous maze if present
             if (maze)
             {
                 free_maze(maze);
                 maze = NULL;
             }
 
-            maze = (Maze*)malloc(sizeof(Maze));
+            maze = (Maze *)malloc(sizeof(Maze));
             if (!maze)
             {
                 fprintf(stderr, "Allocation failed\n");
@@ -120,14 +116,13 @@ int main(int argc, char** argv)
                 printf("No maze created. Use 'maze WxH [seed]' first.\n");
                 continue;
             }
+
             print_maze(maze);
             continue;
         }
 
         if (strcmp(cmd, "quit") == 0 || strcmp(cmd, "exit") == 0)
-        {
             break;
-        }
 
         printf("Unknown command '%s'. Type 'help' for commands.\n", cmd);
     }
