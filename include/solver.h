@@ -8,6 +8,6 @@
 #include <math.h>
 #include "maze.h"
 
-
+MazeSolution* solve_maze(Maze* maze);
 
 #endif

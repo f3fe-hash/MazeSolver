@@ -11,9 +11,23 @@ int init_maze(Maze* maze, uint16_t width, uint16_t height)
         bits = (int)bits + 1;
     maze->bits = bits;
 
-    // Alloc the tiles
+    // Alloc tiles
     maze->tiles = (MazeTile *)calloc(width * height, sizeof(MazeTile));
 
+    // Allocate the solution
+    maze->solution                 = (MazeSolution *)malloc(sizeof(MazeSolution));
+    maze->solution->solution_tiles = (uint32_t *)calloc(128, sizeof(MazeTile));
+    maze->solution->num_solution_tiles = 0;
+
+    return 0;
+}
+
+int free_maze(Maze* maze)
+{
+    free(maze->tiles);
+    free(maze->solution->solution_tiles);
+    free(maze->solution);
+    free(maze);
     return 0;
 }
 
